@@ -1,0 +1,55 @@
+@use "../index" as base;
+
+.navbar {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 3rem;
+  background-color: #f7f7f7;
+  filter: drop-shadow(0 4px 2px rgba(0,0,0,0.3));
+
+  .navbar-logo {
+    width: 50px;
+  }
+
+  .btn {
+    display: flex;
+    gap: 10px;
+    margin: auto 0;
+
+    .sign-up-btn {
+      background-color: base.$primary-color;
+      height: 35px;
+      width: 100px;
+      border: none;
+      border-radius: 16px;
+      color: white;
+      transition: all 0.3s ease-in-out;
+
+      &:hover {
+        cursor: pointer;
+        background-color: white;
+        color: base.$primary-color;
+        filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+      }
+    }
+
+    .sign-in-btn {
+      background-color: white;
+      height: 35px;
+      width: 100px;
+      border: solid 1px base.$primary-color;
+      border-radius: 16px;
+      color: base.$primary-color;
+      transition: all 0.3s ease-in-out;
+
+      &:hover {
+        cursor: pointer;
+        background-color:base.$primary-color;
+        color:white;
+        filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+      }
+    }
+  }
+}

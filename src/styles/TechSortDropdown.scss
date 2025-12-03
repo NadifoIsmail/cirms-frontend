@@ -1,0 +1,29 @@
+@use "../index" as base;
+
+.sort-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 8px;
+ 
+  label {
+    font-family: base.$body-font;
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+  }
+  .sort-select {
+    font-family: base.$body-font;
+    padding: 0.3rem 1rem;
+    border: 1px solid base.$primary-color;
+    outline: none;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    min-width: 200px;
+
+    option {
+      font-family: base.$body-font;
+    }
+  }
+}

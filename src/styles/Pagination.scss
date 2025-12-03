@@ -1,0 +1,109 @@
+// Variables
+$primary-color: #007bff;
+$border-color: #dee2e6;
+$text-muted: #6c757d;
+$bg-light: #f8f9fa;
+$white: #ffffff;
+$transition: all 0.2s ease;
+
+// Pagination Controls
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+
+  button {
+    padding: 6px 12px;
+    border: 1px solid $border-color;
+    background-color: $white;
+    color: $primary-color;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: $transition;
+    min-width: 40px;
+
+    &:hover:not(:disabled) {
+      background-color: $primary-color;
+      color: $white;
+      border-color: $primary-color;
+      transform: translateY(-1px);
+    }
+
+    &.active {
+      background-color: $primary-color;
+      color: $white;
+      border-color: $primary-color;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+
+      &:hover {
+        background-color: $white;
+        color: $primary-color;
+        border-color: $border-color;
+      }
+    }
+  }
+  .arrow-btn {
+    padding: 4px 8px;
+    border: 1px solid $border-color;
+    background-color: $white;
+    color: $primary-color;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: $transition;
+    min-width: 40px;
+
+    &:hover:not(:disabled) {
+      background-color: $primary-color;
+      color: $white;
+      border-color: $primary-color;
+      transform: translateY(-1px);
+    }
+
+    &.active {
+      background-color: $primary-color;
+      color: $white;
+      border-color: $primary-color;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+
+      &:hover {
+        background-color: $white;
+        color: $primary-color;
+        border-color: $border-color;
+      }
+    }
+  }
+}
+
+// Page Numbers
+.page-numbers {
+  display: flex;
+  gap: 4px;
+  margin: 0 12px;
+}
+
+// Page Info
+.page-info {
+  text-align: center;
+  color: $text-muted;
+  font-size: 14px;
+  margin-top: 16px;
+  padding: 8px;
+  border-radius: 6px;
+}

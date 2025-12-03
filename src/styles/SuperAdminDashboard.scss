@@ -1,0 +1,525 @@
+// SuperAdminDashboard.scss
+@use '../index' as base;
+
+.super-admin-dashboard {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  font-family: base.$body-font;
+
+  /* Header Styles */
+  .dashboard-header {
+    background-color: #f7f7f7;
+    color: black;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 2rem;
+
+      h1 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-family: base.$body-font;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .welcome-text {
+          font-size: 1rem;
+          opacity: 0.9;
+        }
+
+        .logout-btn {
+          background: rgba(255, 255, 255, 0.2);
+          border: 1px solid black;
+          color: black;
+          padding: 0.75rem 1.5rem;
+          border-radius: 5px;
+          cursor: pointer;
+          font-family: base.$body-font;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.3);
+          }
+        }
+      }
+    }
+  }
+
+  /* Main Content */
+  .dashboard-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* Stats Section */
+  .stats-section {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    .stat-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid base.$primary-color;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: base.$primary-color;
+        font-family: base.$body-font;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-family: base.$body-font;
+        text-align: center;
+      }
+    }
+  }
+
+  /* Dashboard Content */
+  .dashboard-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+
+    @media (max-width: 968px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Card Styles */
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    font-family: base.$body-font;
+
+    h2 {
+      margin-top: 0;
+      color: #333;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 0.5rem;
+      font-family: base.$body-font;
+      font-size: 1.3rem;
+    }
+
+    h3 {
+      color: #555;
+      margin: 1.5rem 0 1rem 0;
+      font-size: 1.1rem;
+      font-family: base.$body-font;
+    }
+  }
+
+  /* Section Header */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+  }
+
+  /* Form Styles */
+  .department-form {
+    margin-bottom: 1.5rem;
+
+    .form-group {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+
+      input {
+        flex: 1;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1rem;
+        font-family: base.$body-font;
+
+        &:focus {
+          outline: none;
+          border-color: #667eea;
+        }
+      }
+    }
+  }
+
+  /* List Styles */
+  .list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .tech-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    max-height: 280px;
+  }
+
+  .list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: #667eea;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .item-info {
+      flex: 1;
+
+      strong {
+        display: block;
+        color: #333;
+        font-family: base.$body-font;
+        margin-bottom: 0.25rem;
+      }
+
+      .item-email {
+        color: #666;
+        font-size: 0.9rem;
+        font-family: base.$body-font;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+    }
+
+    .item-name {
+      font-weight: 500;
+      color: #333;
+      font-family: base.$body-font;
+    }
+  }
+
+  /* Badge Styles */
+  .department-badge {
+    background: #e3f2fd;
+    color: base.$primary-color;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid #bbdefb;
+  }
+
+  .role-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    &.hod-badge {
+      background: #e8f5e8;
+      color: #2e7d32;
+      border: 1px solid #c8e6c9;
+    }
+
+    &.dean-badge {
+      background: #e3f2fd;
+      color: base.$primary-color;
+      border: 1px solid #bbdefb;
+    }
+
+    &.admin-badge {
+      background: #fff3e0;
+      color: #ef6c00;
+      border: 1px solid #ffe0b2;
+    }
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    background: base.$primary-color;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: base.$body-font;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+
+  }
+
+  .btn-danger {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s ease;
+    font-family: base.$body-font;
+
+    &:hover {
+      background: #c82333;
+    }
+
+    &.btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  .btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: base.$body-font;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: #545b62;
+    }
+  }
+
+  /* No Data Message */
+  .no-data {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding: 2rem;
+    font-family: base.$body-font;
+  }
+
+  /* Modal Styles */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .modal {
+    background: white;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    font-family: base.$body-font;
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid #eee;
+
+      h3 {
+        margin: 0;
+        color: #333;
+        font-family: base.$body-font;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+        font-family: base.$body-font;
+
+        &:hover {
+          color: #333;
+        }
+      }
+    }
+
+    .modal-form {
+      padding: 1.5rem;
+
+      .form-group {
+        margin-bottom: 1rem;
+
+        label {
+          display: block;
+          margin-bottom: 0.5rem;
+          color: #333;
+          font-weight: 500;
+          font-family: base.$body-font;
+        }
+
+        input,
+        select {
+          width: 100%;
+          padding: 0.75rem;
+          border: 1px solid #ddd;
+          border-radius: 5px;
+          font-size: 1rem;
+          box-sizing: border-box;
+          font-family: base.$body-font;
+
+          &:focus {
+            outline: none;
+            border-color: #667eea;
+          }
+
+          &.read-only-input {
+            background-color: #f8f9fa;
+            color: #666;
+            cursor: not-allowed;
+          }
+        }
+
+        .password-hint {
+          color: #666;
+          font-size: 0.85rem;
+          margin-top: 0.25rem;
+          display: block;
+        }
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 1.5rem;
+      }
+    }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .dashboard-main {
+      padding: 1rem;
+    }
+
+    .stats-section {
+      flex-direction: column;
+
+      .stat-card {
+        .stat-number {
+          font-size: 2rem;
+        }
+      }
+    }
+
+    .section-header {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .department-form .form-group {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .list-item {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .modal-actions {
+      flex-direction: column;
+    }
+  }
+}
+
+// Add to SuperAdminDashboard.scss
+
+/* Section Buttons */
+.section-buttons {
+  display: flex;
+  gap: 0.75rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    width: 100%;
+  }
+}
+
+/* Technician List Styles */
+.technicians-list {
+  margin-top: 2rem;
+
+  .list-item {
+    .item-info {
+      .item-contact {
+        color: #666;
+        font-size: 0.85rem;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+    }
+  }
+}
+
+/* Speciality Badge */
+.speciality-badge {
+  background: #f3e5f5;
+  color: #7b1fa2;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border: 1px solid #e1bee7;
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
+/* Technician Role Badge */
+.role-badge.tech-badge {
+  background: #e8f5e8;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}

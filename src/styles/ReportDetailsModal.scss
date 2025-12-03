@@ -1,0 +1,293 @@
+@use '../index' as base;
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(1px);
+  padding: 1rem;
+
+  .modal {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    &.report-modal {
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+
+        h3 {
+          margin: 0;
+          color: #1f2937;
+          font-size: 1.4rem;
+          font-weight: 600;
+        }
+
+        .close-btn {
+          background: none;
+          border: none;
+          font-size: 1.5rem;
+          cursor: pointer;
+          color: #64748b;
+          padding: 0.5rem;
+          border-radius: 6px;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: #e2e8f0;
+            color: #374151;
+          }
+        }
+      }
+
+      .modal-content {
+        padding: 1.5rem;
+
+        .report-detail-section {
+          margin-bottom: 2rem;
+
+          h4 {
+            margin: 0 0 1rem 0;
+            color: #374151;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-bottom: 2px solid lightgray;
+            padding-bottom: 0.5rem;
+          }
+
+          .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+
+            .detail-item {
+              display: flex;
+              flex-direction: column;
+              gap: 0.25rem;
+
+              label {
+                font-weight: 600;
+                color: #6b7280;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+              }
+
+              span {
+                color: #374151;
+                font-weight: 500;
+              }
+              .span-text{
+                color: black;
+              }
+            }
+          }
+
+          .description-box,
+          .notes-box {
+            background: #f8fafc;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            line-height: 1.6;
+            color: #4b5563;
+            font-size: 0.95rem;
+          }
+
+          .schedule-date {
+            font-weight: 600;
+            color: base.$primary-color;
+            font-size: 1.1rem;
+            padding: 0.75rem 1rem;
+            background: #f0f4ff;
+            border-radius: 6px;
+            border-left: 4px solid base.$primary-color;
+          }
+
+          .image-preview {
+            margin-top: 0.5rem;
+
+            .report-image {
+              max-width: 100%;
+              max-height: 300px;
+              border-radius: 8px;
+              border: 1px solid #e2e8f0;
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+          }
+
+          /* Progress Update Section Styles */
+          .progress-update-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+
+            .form-group {
+              margin-bottom: 1.5rem;
+
+              label {
+                display: block;
+                margin-bottom: 0.75rem;
+                font-weight: 600;
+                color: #374151;
+                font-size: 0.95rem;
+              }
+
+              .progress-select {
+                width: 100%;
+                padding: 0.875rem 1rem;
+                border: 2px solid #e2e8f0;
+                border-radius: 8px;
+                font-family: base.$body-font;
+                font-size: 0.95rem;
+                background: white;
+                transition: all 0.3s ease;
+                outline: none;
+                cursor: pointer;
+
+                &:focus {
+                  border-color: base.$primary-color;
+                  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                }
+
+                option {
+                  padding: 0.75rem;
+                  font-family: base.$body-font;
+                }
+              }
+
+              .feedback-textarea {
+                width: 100%;
+                padding: 0.875rem 1rem;
+                border: 2px solid #e2e8f0;
+                border-radius: 8px;
+                font-family: base.$body-font;
+                font-size: 0.95rem;
+                background: white;
+                transition: all 0.3s ease;
+                outline: none;
+                resize: vertical;
+                min-height: 80px;
+                line-height: 1.5;
+
+                &:focus {
+                  border-color: base.$primary-color;
+                  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                }
+
+                &::placeholder {
+                  color: #9ca3af;
+                  font-size: 0.9rem;
+                }
+              }
+            }
+
+            .update-progress-btn {
+              background: base.$primary-color;
+              color: white;
+              border: none;
+              padding: 0.875rem 2rem;
+              border-radius: 8px;
+              cursor: pointer;
+              font-family: base.$body-font;
+              font-size: 0.95rem;
+              font-weight: 600;
+              transition: all 0.3s ease;
+              box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+
+              &:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+              }
+
+              &:disabled {
+                background: #d1d5db;
+                color: #9ca3af;
+                cursor: not-allowed;
+                transform: none;
+                box-shadow: none;
+              }
+            }
+          }
+        }
+      }
+
+      .modal-actions {
+        padding: 1.5rem;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: flex-end;
+
+        .btn-secondary {
+          background: #6b7280;
+          color: white;
+          border: none;
+          padding: 0.75rem 1.5rem;
+          border-radius: 6px;
+          cursor: pointer;
+          font-family: base.$body-font;
+          transition: all 0.3s ease;
+          font-weight: 500;
+
+          &:hover {
+            background: #4b5563;
+            transform: translateY(-1px);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Responsive adjustments for modal */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 0.5rem;
+
+    .modal {
+      &.report-modal {
+        .modal-content {
+          .report-detail-section {
+            .detail-grid {
+              grid-template-columns: 1fr;
+            }
+
+            .progress-update-section {
+              padding: 1rem;
+
+              .update-progress-btn {
+                width: 100%;
+              }
+            }
+          }
+        }
+
+        .modal-actions {
+          .btn-secondary {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

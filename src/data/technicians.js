@@ -1,0 +1,42 @@
+export const technicians = [
+  {
+    id: 1,
+    name: "John Doe",
+    speciality: "Plumbing",
+    contact: "0712345678",
+    email: "john@gmail.com",
+    activeTickets: 3,
+  },
+  {
+    id: 2,
+    name: "Mary Wanjiku",
+    speciality: "Electrical",
+    contact: "0723456789",
+    email: "mary.wanjiku@campus.com",
+    activeTickets: 5,
+  },
+  {
+    id: 3,
+    name: "Ali Hassan",
+    speciality: "Other",
+    contact: "0734567890",
+    email: "ali.hassan@campus.com",
+    activeTickets: 2,
+  },
+  {
+    id: 4,
+    name: "Grace Otieno",
+    speciality: "HVAC",
+    contact: "0745678901",
+    email: "grace.otieno@campus.com",
+    activeTickets: 1,
+  },
+  {
+    id: 5,
+    name: "Peter Kamau",
+    speciality: "Furniture",
+    contact: "0756789012",
+    email: "peter.kamau@campus.com",
+    activeTickets: 4,
+  },
+];

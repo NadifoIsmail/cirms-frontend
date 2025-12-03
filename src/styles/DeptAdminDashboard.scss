@@ -1,0 +1,834 @@
+@use "../index" as base;
+
+.dept-admin-dashboard {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  font-family: base.$body-font;
+  display: flex;
+
+  .dashboard-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    
+  }
+
+  /* Header Styles */
+  .dashboard-header {
+    background-color: #f7f7f7;
+    color: black;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      h1 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-family: base.$body-font;
+      }
+
+      .nav-links {
+    flex: 1;
+    display: flex;
+    flex-direction:row;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+
+    .link {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem;
+      font-family: base.$body-font;
+      // color: rgba(255, 255, 255, 0.8);
+      color: black;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+
+      
+      .nav-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+      }
+
+      .link-text {
+        margin-left: 1rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        white-space: nowrap;
+        opacity: 1;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: base.$primary-color;
+        transform: translateX(4px);
+
+        .nav-icon {
+          transform: scale(1.1);
+        }
+
+        &::before {
+          height: 20px;
+        }
+      }
+
+      &.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: base.$primary-color;
+        
+        &::before {
+          height: 30px;
+          background: #fff;
+        }
+
+        .nav-icon {
+          color: white;
+        }
+      }
+    }
+  }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .welcome-text {
+          font-weight: 500;
+          font-family: base.$body-font;
+        }
+
+        .logout-btn {
+    display: flex;
+    align-items: center;
+    margin: 1rem 0.5rem 0.5rem;
+    padding: 0.75rem;
+    font-family: base.$body-font;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: black;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid black;
+
+    .logout-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .logout-text {
+      margin-left: 1rem;
+      white-space: nowrap;
+      color: black;
+      transform: translateX(-10px);
+      transition: all 0.3s ease;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: base.$primary-color;
+      border-color: base.$primary-color;
+
+      
+    }
+  }
+      }
+    }
+  }
+
+  /* Main Grid Layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+    flex: 1;
+  }
+
+  /* Card Styles */
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+    font-family: base.$body-font;
+    
+
+    h2 {
+      margin-top: 0;
+      color: #333;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 0.5rem;
+      font-family: base.$body-font;
+      font-size: 1.3rem;
+    }
+
+    h3 {
+      color: #555;
+      font-family: base.$body-font;
+      margin-bottom: 1rem;
+    }
+  }
+
+  /* Reports List Styles */
+  .reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .report-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    font-family: base.$body-font;
+
+    &:hover {
+      border-color: #667eea;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .report-info {
+      flex: 1;
+      margin-right: 1rem;
+
+      .report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.75rem;
+
+        h4 {
+          margin: 0 0 0.5rem 0;
+          color: #333;
+          font-family: base.$body-font;
+          font-size: 1.1rem;
+          font-weight: 600;
+          flex: 1;
+          margin-right: 1rem;
+        }
+
+        .status-badges {
+          display: flex;
+          gap: 0.5rem;
+          flex-shrink: 0;
+        }
+      }
+
+      .report-description {
+        margin: 0 0 1rem 0;
+        color: #666;
+        font-size: 0.9rem;
+        font-family: base.$body-font;
+        line-height: 1.4;
+        overflow: hidden;
+      }
+
+      .report-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+
+        .meta-item {
+          color: #666;
+          font-size: 0.85rem;
+          font-family: base.$body-font;
+
+          strong {
+            color: #333;
+            font-weight: 600;
+          }
+        }
+      }
+
+      .assigned-info {
+        color: #667eea;
+        font-size: 0.85rem;
+        font-family: base.$body-font;
+        font-weight: 500;
+      }
+    }
+
+    /* Approval Actions */
+    .approval-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 120px;
+    }
+  }
+
+  /* Priority and Progress Badges */
+  .priority-badge, .progress-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    font-family: base.$body-font;
+  }
+
+  .priority-badge {
+    &.priority-high {
+       background: #e3f2fd;
+      color: base.$primary-color;
+      border: 1px solid #bbdefb;
+    }
+
+    &.priority-medium {
+       background: #e3f2fd;
+      color: base.$primary-color;
+      border: 1px solid #bbdefb;
+    }
+
+    &.priority-low {
+       background: #e3f2fd;
+      color: base.$primary-color;
+      border: 1px solid #bbdefb;
+    }
+
+    
+  }
+
+  .progress-badge {
+    &.progress-under-review {
+      background: #e3f2fd;
+      color: base.$primary-color;
+      border: 1px solid #bbdefb;
+    }
+
+    &.progress-in-progress {
+       background: #e3f2fd;
+      color: base.$primary-color;
+      border: 1px solid #bbdefb;
+    }
+
+    &.progress-resolved {
+      background: #e8f5e8;
+      color: #2e7d32;
+      border: 1px solid #c8e6c9;
+    }
+
+    &.progress-disapproved {
+      background: #ffebee;
+      color:#666;
+      border: 1px solid #ffcdd2;
+    }
+
+    &.progress-pending {
+      background: #f5f5f5;
+      color: base.$primary-color;
+      border: 1px solid #e0e0e0;
+    }
+  }
+
+  /* Overview Section */
+  .overview-section {
+    .overview-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .reports-list-section {
+      .list-container {
+        max-height: 200px;
+        overflow-y: auto;
+        margin-bottom: 1rem;
+      }
+
+      .view-all-btn {
+        width: 100%;
+        margin-top: 1rem;
+      }
+    }
+
+    .chart-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* List Styles */
+  .list-container {
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+    background: #fafafa;
+    font-family: base.$body-font;
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      strong {
+        color: #333;
+        font-family: base.$body-font;
+      }
+
+      span {
+        color: #666;
+        font-size: 0.9rem;
+        font-family: base.$body-font;
+      }
+
+      .department-badge {
+        background: #e9ecef;
+        color: #495057;
+        padding: 0.25rem 0.5rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        width: fit-content;
+        font-family: base.$body-font;
+      }
+    }
+  }
+
+  /* Section Headers */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+      color: #555;
+      font-family: base.$body-font;
+      border: none;
+      padding: 0;
+    }
+  }
+
+  /* No Data Message */
+  .no-data {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding: 2rem;
+    font-family: base.$body-font;
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    background: base.$primary-color;
+    color: white;
+    border: none;
+    padding: 0.75rem 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: base.$body-font;
+
+  }
+
+  .btn-secondary {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s ease;
+    font-family: base.$body-font;
+
+    &:hover {
+      background: #545b62;
+    }
+  }
+
+  .btn-success {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s ease;
+    font-family: base.$body-font;
+
+    &:hover {
+      background: #218838;
+    }
+
+    &.btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  .btn-danger {
+    background: #545b52;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s ease;
+    font-family: base.$body-font;
+
+    &:hover {
+      background: #c82333;
+    }
+
+    &.btn-sm {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  /* Modal Styles */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .modal {
+    background: white;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    font-family: base.$body-font;
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid #eee;
+
+      h3 {
+        margin: 0;
+        color: #333;
+        font-family: base.$body-font;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+        font-family: base.$body-font;
+
+        &:hover {
+          color: #333;
+        }
+      }
+    }
+
+    .modal-form {
+      padding: 1.5rem;
+
+      .form-group {
+        margin-bottom: 1rem;
+
+        label {
+          display: block;
+          margin-bottom: 0.5rem;
+          color: #333;
+          font-weight: 500;
+          font-family: base.$body-font;
+        }
+
+        input,
+        select {
+          width: 100%;
+          padding: 0.75rem;
+          border: 1px solid #ddd;
+          border-radius: 5px;
+          font-size: 1rem;
+          box-sizing: border-box;
+          font-family: base.$body-font;
+
+          &:focus {
+            outline: none;
+            border-color: #667eea;
+          }
+
+          &:disabled {
+            background-color: #f5f5f5;
+            color: #999;
+          }
+        }
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+        margin-top: 1.5rem;
+      }
+    }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .dashboard-main {
+      margin-left: 0;
+    }
+
+    .main-grid {
+      grid-template-columns: 1fr;
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    .overview-section .overview-content {
+      grid-template-columns: 1fr;
+    }
+
+    .report-item {
+      flex-direction: column;
+      gap: 1rem;
+
+      .report-info {
+        margin-right: 0;
+
+        .report-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+
+          .status-badges {
+            align-self: flex-start;
+          }
+        }
+
+        .report-meta {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+      }
+
+      .approval-actions {
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+        min-width: auto;
+      }
+    }
+
+    .modal-actions {
+      flex-direction: column;
+    }
+
+    .section-header {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: stretch;
+    }
+  }
+}
+
+// Loading styles
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: base.$background-color;
+}
+
+.dots-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: base.$primary-color;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+.dot:nth-child(3) { animation-delay: 0s; }
+.dot:nth-child(4) { animation-delay: 0.16s; }
+.dot:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+// Add these styles to your existing DeptAdminDashboard.scss
+
+/* Pending Approval Section Styles */
+.approval-section {
+  .report-item {
+    .report-info {
+      .progress-pending-approval {
+
+        color: #856404;
+        
+      }
+
+      .technician-notes {
+        background: #f8f9fa;
+        padding: 0.75rem;
+        border-radius: 6px;
+        border-left: 3px solid #667eea;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        color: #666;
+
+        strong {
+          color: #333;
+        }
+      }
+    }
+
+    .approval-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 120px;
+
+      .btn-success {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        transition: background 0.3s ease;
+        font-family: base.$body-font;
+
+        &:hover {
+          background: #218838;
+        }
+      }
+
+      .btn-danger {
+        background: #666;
+        color: white;
+        border: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        transition: background 0.3s ease;
+        font-family: base.$body-font;
+
+        &:hover {
+          background: #c82333;
+        }
+
+        &.btn-sm {
+          padding: 0.5rem 0.75rem;
+        }
+      }
+
+      .btn-secondary {
+        background:base.$primary-color;
+        color: white;
+        border: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        transition: background 0.3s ease;
+        font-family: base.$body-font;
+
+        &:hover {
+          background: white;
+          color:base.$primary-color;
+          border:1px solid base.$primary-color;
+        }
+
+        &.btn-sm {
+          padding: 0.5rem 0.75rem;
+        }
+      }
+    }
+  }
+}
+
+/* Progress Badge - Add this to existing progress badge styles */
+.progress-badge {
+  &.progress-disapproved {
+
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+
+  &.progress-pending-approval {
+  
+    color: #856404;
+    border: 1px solid #ffeaa7;
+  }
+}
+
+/* Responsive adjustments for approval actions */
+@media (max-width: 768px) {
+  .approval-section {
+    .report-item {
+      .approval-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        
+        button {
+          flex: 1;
+          min-width: 100px;
+        }
+      }
+    }
+  }
+}

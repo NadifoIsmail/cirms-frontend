@@ -1,0 +1,257 @@
+@use "../index" as base;
+
+.landing-page {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+
+  .navbar-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+  }
+  .main-section {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 0;
+    margin: 6rem 4rem 0;
+
+    .landing-section {
+      background-color: base.$card-color;
+      width: 95%;
+      margin: auto;
+      border-radius: 8px;
+      padding: 3rem 2rem;
+      z-index: 99;
+
+      h1 {
+        font-family: base.$header-font;
+        color: base.$primary-color;
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+      p {
+        font-family: base.$body-font;
+        line-height: 25px;
+        margin-bottom: 16px;
+      }
+      .landing-btn {
+        display: flex;
+        gap: 12px;
+
+        .report-btn {
+          background-color: base.$primary-color;
+          font-family: base.$body-font;
+          font-size: 13px;
+          height: 35px;
+          width: 100px;
+          border: none;
+          border-radius: 16px;
+          color: white;
+          transition: all 0.3s ease-in-out;
+
+          &:hover {
+            cursor: pointer;
+            background-color: white;
+            color: base.$primary-color;
+            filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+          }
+        }
+         a {
+          padding: 0.5rem 0;
+          text-align: center;
+          background-color: transparent;
+          font-family: base.$body-font;
+          font-size: 13px;
+          height: 35px;
+          width: 100px;
+          border: solid 1px black;
+          border-radius: 16px;
+          color: black;
+          text-decoration: none;
+          transition: all 0.3s ease-in-out;
+
+          &:hover {
+            cursor: pointer;
+            background-color: black;
+            color: white;
+            filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+          }
+        }
+      }
+    }
+    .features-section {
+      width: 95%;
+      margin: auto;
+      padding-top: 6rem;
+      z-index: 99;
+
+      h1 {
+        font-family: base.$header-font;
+        text-align: center;
+        margin: auto;
+        width: 500px;
+        color: base.$primary-color;
+        font-size: 34px;
+        margin-bottom: 18px;
+      }
+      p {
+        text-align: center;
+        font-family: base.$body-font;
+        margin-bottom: 46px;
+      }
+      .card-section {
+        display: flex;
+        flex-direction: row;
+        gap: 14px;
+        margin: auto;
+
+        .card {
+          background-color: base.$card-color;
+          border: solid 1px rgb(209, 207, 207);
+          border-radius: 10px;
+          width: 400px;
+          margin: auto;
+          padding: 1rem;
+
+          span {
+            font-family: base.$header-font;
+            font-weight: 500;
+            font-size: 13px;
+          }
+          h3 {
+            font-family: base.$header-font;
+            color: black;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+          }
+          .card-text {
+            font-family: base.$body-font;
+            font-size: 14px;
+            text-align: left;
+          }
+        }
+      }
+    }
+    .process-section {
+      width: 95%;
+      margin: auto;
+      padding-top: 6rem;
+      z-index: 99;
+
+      h1 {
+        font-family: base.$header-font;
+        text-align: center;
+        margin: auto;
+        width: 500px;
+        color: base.$primary-color;
+        font-size: 34px;
+        margin-bottom: 18px;
+      }
+      p {
+        text-align: center;
+        font-family: base.$body-font;
+        margin-bottom: 46px;
+      }
+      .steps {
+        display: flex;
+        flex-direction: row;
+        gap: 14px;
+        margin: auto;
+
+        .step {
+          border-radius: 10px;
+          width: 400px;
+          margin: auto;
+          padding: 1rem;
+
+          span {
+            font-family: base.$header-font;
+            font-weight: 500;
+            font-size: 13px;
+          }
+          h3 {
+            font-family: base.$header-font;
+            color: black;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+          }
+          .step-text {
+            font-family: base.$body-font;
+            font-size: 14px;
+            text-align: left;
+          }
+        }
+      }
+    }
+    .access-section {
+      width: 95%;
+      margin: auto;
+      padding-top: 6rem;
+      z-index: 99;
+
+      h1 {
+        font-family: base.$header-font;
+        color: base.$primary-color;
+        font-size: 34px;
+        margin-bottom: 18px;
+      }
+      p {
+        font-family: base.$body-font;
+        margin-bottom: 46px;
+      }
+
+      .portal-section {
+        display: flex;
+        flex-direction: row;
+        gap: 14px;
+        margin: auto;
+
+        .portal {
+          border-radius: 10px;
+          width: 600px;
+          padding: 1rem;
+
+          h4 {
+            font-family: base.$header-font;
+            color: black;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 18px;
+          }
+          .portal-text {
+            font-family: base.$body-font;
+            font-size: 14px;
+            text-align: left;
+          }
+        }
+      }
+      .login-btn {
+        background-color: base.$primary-color;
+        height: 35px;
+        width: 100px;
+        border: none;
+        border-radius: 16px;
+        color: white;
+        transition: all 0.3s ease-in-out;
+
+        &:hover {
+          cursor: pointer;
+          background-color: white;
+          color: base.$primary-color;
+          filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+        }
+      }
+    }
+  }
+  .footer {
+    width: 100%;
+    height: auto;
+  }
+}

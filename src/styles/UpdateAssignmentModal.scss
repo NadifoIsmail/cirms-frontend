@@ -1,0 +1,439 @@
+@use "../index" as base;
+
+.assignment-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 150;
+
+  .assignment-modal {
+    width: 40%;
+    max-height: 70%;
+    padding: 1rem 3.5rem;
+    background-color: #f1f1f1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: none;
+    border-radius: 18px;
+    filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 1));
+    z-index: 500;
+    overflow-y: auto;
+
+    .close-btn {
+      height: 30px;
+      width: 30px;
+      top: 10px;
+      left: 92%;
+      position: absolute;
+      background-color: rgb(233, 231, 231);
+      border: none;
+      border-radius: 35px;
+      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.75));
+    }
+
+    .modal-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      h1 {
+        font-family: base.$body-font;
+        font-size: 24px;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      .technician-section {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto;
+        gap: 15px;
+
+        .name-sec {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+
+          .name-input {
+            font-family: base.$body-font;
+            font-size: 15px;
+            font-weight: 500;
+          }
+          .current-input {
+            background-color: white;
+            width: 100%;
+            font-size: 12px;
+            padding: 0.4rem 0.8rem;
+            margin: 0 auto;
+            border: 1px solid gray;
+            border-radius: 6px;
+            font-family: base.$body-font;
+            outline: none;
+            transition: all 0.3s ease-in-out;
+
+            &:focus {
+              border: 1px solid base.$primary-color;
+            }
+          }
+        }
+
+        select {
+          background-color: white;
+          padding: 5px 10px;
+          border: none;
+          outline: none;
+          font-family: base.$body-font;
+          filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3));
+          border-radius: 5px;
+
+          option {
+            padding: 5px 12px;
+            font-size: 13px;
+            background-color: white;
+            color: #333;
+          }
+        }
+
+        .add-btn {
+          margin-top: 0;
+          visibility: hidden;
+          background-color: white;
+          font-family: base.$body-font;
+          padding: 5px 10px;
+          border: none;
+          outline: none;
+          border-radius: 5px;
+          filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3));
+        }
+        .open {
+          margin-top: 10px;
+          visibility: visible;
+        }
+        .is-active {
+          border: 2px solid base.$primary-color;
+          background-color: base.$primary-color;
+          visibility: visible;
+        }
+        .tech-form {
+          display: flex;
+          flex-direction: column;
+          background-color: white;
+          padding: 0.6rem 1.6rem;
+          filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.1));
+          border-radius: 4px;
+
+          label {
+            margin-bottom: 5px;
+            font-family: base.$body-font;
+            font-size: 13px;
+            font-weight: 500;
+            margin-left: 5%;
+          }
+          .name-input {
+            background-color: white;
+            width: 90%;
+            font-size: 12px;
+            padding: 2px 2px 1px 3px;
+            margin: 0 auto;
+            border: 1px solid gray;
+            border-radius: 3px;
+            font-family: base.$body-font;
+            outline: none;
+            transition: all 0.3s ease-in-out;
+
+            &:focus {
+              border: 1px solid base.$primary-color;
+            }
+          }
+          .speciality {
+            margin-top: 5px;
+            font-family: base.$body-font;
+            font-size: 13px;
+            font-weight: 500;
+            margin-left: 5%;
+          }
+          .grid-btn {
+            width: 70%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 1rem auto;
+
+            button {
+              font-family: base.$body-font;
+              font-size: 9px;
+              font-weight: 600;
+              background-color: white;
+              border: none;
+              border-radius: 20px;
+              width: 70px;
+              padding: 4px 0;
+              outline: none;
+              filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+              transition: all 0.3s ease-in-out;
+
+              &:hover {
+                cursor: pointer;
+                background-color: rgb(236, 235, 235);
+              }
+            }
+            button.selected {
+              background-color: base.$primary-color;
+              color: white;
+              outline: none;
+            }
+          }
+          .other-section {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            margin: 1rem 0;
+
+            .other-input {
+              background: transparent;
+              border: none;
+              border-bottom: 1px solid black;
+              width: 150px;
+              font-family: base.$body-font;
+              padding: 2px 3px;
+
+              &:focus {
+                border: none;
+                border-bottom: 1px solid base.$primary-color;
+                outline: none;
+              }
+            }
+          }
+          .contact-section {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 100%;
+            margin: 0 auto;
+
+            .contact {
+              display: flex;
+              flex-direction: column;
+              gap: 5px;
+
+              .contact-input {
+                background-color: white;
+                width: 90%;
+                font-size: 12px;
+                padding: 2px 2px 1px 3px;
+                margin: 0 auto;
+                border: 1px solid gray;
+                border-radius: 3px;
+                font-family: base.$body-font;
+                outline: none;
+                transition: all 0.3s ease-in-out;
+
+                &:focus {
+                  border: 1px solid base.$primary-color;
+                }
+              }
+            }
+            .email {
+              display: flex;
+              flex-direction: column;
+              gap: 5px;
+
+              .email-input {
+                background-color: white;
+                width: 90%;
+                font-size: 12px;
+                padding: 2px 2px 1px 3px;
+                margin: 0 auto;
+                border: 1px solid gray;
+                border-radius: 3px;
+                font-family: base.$body-font;
+                outline: none;
+                transition: all 0.3s ease-in-out;
+
+                &:focus {
+                  border: 1px solid base.$primary-color;
+                }
+              }
+            }
+          }
+        }
+      }
+      .schedule-section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        h4 {
+          font-family: base.$body-font;
+          font-size: 15px;
+          font-weight: 500;
+        }
+
+        .schedule-form {
+          width: 100%;
+          display: flex;
+          flex-direction: row;
+          padding: 1rem 3rem;
+          background-color: lightgrey;
+          justify-content: space-between;
+          border-radius: 6px;
+          filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+
+          
+
+          .date-status {
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+
+            .date {
+              display: flex;
+              flex-direction: row;
+              gap: 8px;
+              align-items: center;
+
+              label {
+                font-family: base.$body-font;
+                font-size: 13px;
+                font-weight: 500;
+              }
+              input {
+                width: 140px;
+                font-family: base.$body-font;
+                border: none;
+                border-radius: 6px;
+                padding: 2px 3px;
+              }
+            }
+            .status {
+              display: flex;
+              flex-direction: row;
+              gap: 8px;
+              align-items: center;
+
+              span {
+                font-family: base.$body-font;
+                font-size: 13px;
+                font-weight: 500;
+              }
+              select {
+                width: 140px;
+                font-family: base.$body-font;
+                border: none;
+                border-radius: 6px;
+                padding: 2px 3px;
+                outline: none;
+              }
+            }
+          }
+        }
+      }
+      .internal-notes {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        span {
+          font-family: base.$body-font;
+          font-size: 15px;
+          font-weight: 500;
+        }
+
+        .notes-section {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          font-family: base.$body-font;
+          font-size: 13px;
+          padding: 1rem 3rem;
+          background-color: white;
+          border-radius: 6px;
+          filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+        }
+      }
+      label {
+        font-family: base.$body-font;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      textarea {
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-family: base.$body-font;
+        outline: none;
+        border: 1px solid black;
+        transition: all 0.3s ease-in-out;
+
+        &:focus {
+          border: 1px solid base.$primary-color;
+        }
+      }
+      .update-section {
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+
+        span {
+          font-family: base.$body-font;
+          font-size: 13px;
+          font-weight: 400;
+          font-style: italic;
+        }
+      }
+      .btn-section {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 90%;
+        margin: 1rem auto;
+
+        .cancel-btn {
+          font-family: base.$body-font;
+          font-size: 12px;
+          font-weight: 600;
+          background-color: white;
+          border: none;
+          border-radius: 9px;
+          width: 150px;
+          padding: 4px 0;
+          outline: none;
+          filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
+          transition: all 0.3s ease-in-out;
+
+          &:hover {
+            cursor: pointer;
+            background-color: rgb(236, 235, 235);
+          }
+        }
+        .assign-btn {
+          font-family: base.$body-font;
+          font-size: 12px;
+          font-weight: 600;
+          background-color: base.$primary-color;
+          color: white;
+          border: none;
+          border-radius: 9px;
+          width: 150px;
+          padding: 4px 0;
+          outline: none;
+          filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
+          transition: all 0.3s ease-in-out;
+
+          &:hover {
+            cursor: pointer;
+            background-color: rgb(236, 235, 235);
+            color: black;
+          }
+        }
+      }
+    }
+  }
+}

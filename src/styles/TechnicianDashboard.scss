@@ -1,0 +1,525 @@
+@use '../index' as base;
+
+.technician-dashboard {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  font-family: base.$body-font;
+
+  /* Header Styles */
+  .dashboard-header {
+    // background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-color: #f7f7f7;
+    // color: white;
+    color: black;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 auto;
+      gap: 2rem;
+
+      .welcome-section {
+        h1 {
+          margin: 0 0 0.5rem 0;
+          font-size: 1.8rem;
+        }
+
+        .welcome-message {
+          margin: 0;
+          font-size: 1.1rem;
+          opacity: 0.9;
+        }
+      }
+
+      .logout-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid black;
+        color: black;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-family: base.$body-font;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.3);
+        }
+      }
+    }
+  }
+
+  /* Main Content */
+  .dashboard-main {
+   
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .stats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  max-width: 300px; /* Small container width */
+  height: fit-content;
+
+  .stat-card {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    padding: 1rem;
+    background: #f8f9ff;
+    border-radius: 8px;
+    border-left: 4px solid base.$primary-color;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+      background: #f0f4ff;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color:base.$primary-color;
+      font-family: base.$body-font;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: base.$body-font;
+    }
+  }
+}
+  .reports-container{
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    gap: 2rem;
+  }
+  /* Section Styles */
+  .reports-section,
+  .completed-section {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+
+      h2 {
+        margin: 0;
+        color: #333;
+        font-size: 1.5rem;
+      }
+
+      .filters-search {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+
+        .filter-select {
+          padding: 0.5rem 1rem;
+          border: 1px solid #ddd;
+          border-radius: 5px;
+          font-family: base.$body-font;
+          background: white;
+        }
+
+        .search-bar {
+          position: relative;
+          display: flex;
+          align-items: center;
+
+          .search-input {
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 250px;
+            font-family: base.$body-font;
+          }
+
+          .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            color: #666;
+          }
+        }
+      }
+    }
+  }
+
+  /* Reports List Layout - Smaller Cards */
+  .reports-list {
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.25rem;
+      max-height: 200px;
+      overflow-y: auto;
+
+      .report-card {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 1.25rem;
+        transition: all 0.3s ease;
+        border-left: 4px solid base.$primary-color;
+        min-height: auto;
+
+        
+        .report-card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 0.75rem;
+
+          .report-title-section {
+            flex: 1;
+
+            .report-title {
+              margin: 0 0 0.25rem 0;
+              color: #333;
+              font-size: 1.1rem;
+              font-weight: 600;
+              line-height: 1.3;
+            }
+          }
+
+          .report-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            align-items: flex-end;
+          }
+        }
+
+        .report-description {
+          color: #666;
+          line-height: 1.4;
+          margin-bottom: 0.75rem;
+          font-size: 0.9rem;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .report-meta {
+          display: flex;
+          flex-direction: row;
+          gap: 0.4rem;
+          margin-bottom: 0.75rem;
+
+          .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+
+            .meta-label {
+              color: #666;
+              font-weight: 500;
+              min-width: 70px;
+              font-size: 0.8rem;
+            }
+
+            .meta-value {
+              color: #333;
+              font-size: 0.85rem;
+            }
+          }
+        }
+
+        .report-actions {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+      }
+    }
+  }
+
+  /* Completed Reports - Smaller Cards */
+  .completed-list {
+    .completed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.25rem;
+      max-height: 200px;
+      overflow-y: auto;
+
+      .completed-card {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 1.25rem;
+        border-left: 4px solid #1dd1a1;
+        transition: transform 0.2s ease;
+        min-height: auto;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .completed-card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 0.75rem;
+
+          h4 {
+            margin: 0;
+            color: #333;
+            flex: 1;
+            margin-right: 1rem;
+            font-size: 1rem;
+            line-height: 1.3;
+          }
+        }
+
+        .completed-description {
+          color: #666;
+          font-size: 0.85rem;
+          margin-bottom: 0.75rem;
+          line-height: 1.4;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .completed-meta {
+          display: flex;
+          flex-direction: row;
+          gap: 0.4rem;
+          margin-bottom: 0.75rem;
+          font-size: 0.8rem;
+
+          .completed-location {
+            color: #666;
+          }
+
+          .completed-date {
+            color: #1dd1a1;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+  }
+
+  /* Accept Button Styles */
+  .accept-btn {
+    background: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: base.$body-font;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(29, 209, 161, 0.3);
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(29, 209, 161, 0.4);
+    }
+  }
+
+  /* View Button Styles */
+  .view-btn {
+    background: base.$primary-color;
+    color: white;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: base.$body-font;
+    transition: background 0.3s ease;
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: center;
+
+    &:hover {
+      background: #5a6fd8;
+    }
+  }
+
+  .view-btn-small {
+    background: base.$primary-color;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: base.$body-font;
+    width: 100%;
+
+    &:hover {
+      background: #5a6fd8;
+    }
+  }
+
+  /* Badge Styles */
+  .priority-badge,
+  .status-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .priority-critical {
+    background: base.$primary-color;
+    color: white;
+  }
+
+  .priority-high {
+    background:rgb(240, 240, 240);
+    color:rgb(148, 13, 13);
+  }
+
+  .priority-medium {
+    background:rgb(240, 240, 240);
+    color: rgb(167, 113, 14);
+  }
+
+  .priority-low {
+    background:rgb(240, 240, 240);
+    color:base.$primary-color;
+  }
+
+  .status-under-review {
+    background: base.$primary-color;
+    color: #333;
+  }
+
+  .status-in-progress {
+    background: base.$primary-color;
+    color: white;
+  }
+
+  .status-resolved {
+    background: #1dd1a1;
+    color: white;
+  }
+  .status-unresolved {
+    color: rgb(170, 8, 8);
+  }
+
+  .status-closed {
+    background: #576574;
+    color: white;
+  }
+
+  /* No Reports State */
+  .no-reports {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  .loading {
+    text-align: center;
+    padding: 2rem;
+    font-size: 1rem;
+    color: #666;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .dashboard-header {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+
+        .stats-section {
+          order: -1;
+        }
+      }
+    }
+
+    .dashboard-main {
+      padding: 1rem;
+    }
+
+    .reports-section,
+    .completed-section {
+      .section-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+
+        .filters-search {
+          flex-direction: column;
+
+          .search-bar {
+            .search-input {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+
+    .reports-list {
+      .reports-grid {
+        grid-template-columns: 1fr;
+
+        .report-card {
+          .report-card-header {
+            flex-direction: column;
+            gap: 0.75rem;
+
+            .report-badges {
+              flex-direction: row;
+              align-items: center;
+              width: 100%;
+              justify-content: flex-start;
+            }
+          }
+        }
+      }
+    }
+
+    .completed-list {
+      .completed-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .report-actions {
+      .accept-btn,
+      .view-btn {
+        width: 100%;
+      }
+    }
+  }
+}
